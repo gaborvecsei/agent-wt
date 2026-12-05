@@ -52,7 +52,7 @@ Each row in the picker and in `wt ls` shows:
 - `+N/-M` for commits ahead of and behind the upstream branch
 - one glyph per Claude Code and pi agent in the worktree: `●` waiting for input, `▶` busy, `○` idle, `?` unknown. These columns need `ma` and `jq`.
 
-`wt rm` won't touch a worktree with uncommitted changes or unpushed commits unless you pass `--force`. Squash-merged branches with a deleted remote count as unpushed too. `-b` refuses if the branch was switched inside the worktree, since `wt` can't tell which branch you want gone.
+`wt rm` won't touch a worktree with uncommitted changes or unpushed commits unless you pass `--force`. Squash-merged branches with a deleted remote count as unpushed too. `-b` refuses if the branch was switched inside the worktree, since `wt` can't tell which branch you want gone. Removing the worktree you are currently in switches you to the main checkout's tmux session (created if needed).
 
 Agents sometimes switch branches inside a worktree. The folder and tmux session stay put, and `wt resume`/`wt rm` still accept the original branch name. To make it rarer, tell your agent to stay on its branch (e.g. in `CLAUDE.md`).
 

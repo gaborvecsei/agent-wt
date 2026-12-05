@@ -363,7 +363,8 @@ remove_worktree() {
   fi
 
   if [[ -n "${TMUX-}" && "$(tmux display-message -p '#S' 2>/dev/null)" == "$session" ]]; then
-    tmux switch-client -l 2>/dev/null || tmux switch-client -n 2>/dev/null || true
+    (tmux_open "$(session_for_name main)" "$main_path") \
+      || tmux switch-client -l 2>/dev/null || tmux switch-client -n 2>/dev/null || true
   fi
   tmux_kill "$session" "$path"
 }
